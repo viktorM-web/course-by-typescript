@@ -7,12 +7,15 @@
 //10, 0.5, 0.0001, -50, 4e10 - number
 //true, false - boolean
 
-const isBerthday:boolean = true;
-let age: number;
-const userName: string = 'John';
+const isBirthdayData:boolean = true;
+const ageData: number = 40;
+const userNameData: string = 'John';
 
-age = 40;
-
-if(isBerthday){
-	console.log(`Congrats ${userName}, age ${age + 1}`);
+const  logBrthMsg = (isBirthday: boolean, userName: string, age: number): string =>{
+	if(isBirthday){
+		return `Congrats ${userName}, age ${age + 1}`;
+	}
+	return "Error";
 }
+
+console.log(logBrthMsg(isBirthdayData, userNameData, ageData));
