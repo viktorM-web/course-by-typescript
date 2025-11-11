@@ -1,67 +1,55 @@
-const isBirthdayData:boolean = true;
-const ageData: number = 40;
-const userNameData: string = 'John';
-
-const userData = {
-	isBirthdayData: true,
-	ageData: 40,
-	userNameData: 'John',
-	message: {
-		error: 'ERROR'
-	}
-}
-
-const createError = (msg: string): never => {
-	throw new Error(msg);
+const electricityUserData = {
+	readings: 95,
+	units: "kWt",
+	mode: "double"
 };
 
-// const  logBrthMsg = (data : {
-// 	isBirthdayData: boolean,
-// 	ageData: number,
-// 	userNameData: string
-// }): string =>{
-// 	if(data.isBirthdayData){
-// 		return `Congrats ${data.userNameData}, age ${data.ageData + 1}`;
-// 	}
-// 	return createError("Error");
-// }
+const waterUserData = {
+	readings: 3,
+	units: "m3"
+};
 
-const  logBrthMsg = ({
-	isBirthdayData, 
-	ageData,
-	userNameData,
-	message: {error}
-} : {
-	isBirthdayData: boolean,
-	ageData: number,
-	userNameData: string,
-	message : 
-		{error: string}
-}): string =>{
-	if(isBirthdayData){
-		return `Congrats ${userNameData}, age ${ageData + 1}`;
+const elRate: number = 0.45;
+const wRate: number = 2;
+
+const monthPayments: number[] = [0, 0];
+
+const calculatePayments = (elData: {
+								readings: number,
+								mode: string
+							},
+							wData: {
+								readings: number,
+							},
+							elRate: number,
+							wRate: number): void => {
+	if (elData.mode === "double" && elData.readings < 50){
+		monthPayments[0] = elData.readings * elRate * 0.7;
+	} else {
+		monthPayments[0] = elData.readings * elRate;
 	}
-	return createError(error);
-}
+	monthPayments[1] = wData.readings*wRate;
+};
 
-console.log(logBrthMsg(userData));
+calculatePayments(electricityUserData, waterUserData, elRate, wRate);
 
-const departments: string[] = ["dev", "design", "markeding"];
+const sentInvoice = ([el, water]: number[], 
+					electricityUserData: {
+						readings: number,
+						units: string
+					}, 
+					waterUserData:{
+						readings: number,
+						units: string
+					}): string => {
+	const text: string = `	Hello!
+	This month you used ${electricityUserData.readings} ${electricityUserData.units} of electricity
+	It will cost ${el} $
+	
+	This month you used ${waterUserData.readings} ${waterUserData.units} of water
+	It will cost ${water} $`;
 
-const department = departments[0];
+	return text;
+};
 
-// departments.push(5)
-
-const report = departments
-	.filter((d: string) => d!== "dev")
-	.map((d: string) => `${d} - done`);
-
-const nums: number[][] = [
-	[1,2,3],
-	[2,3,4]
-];
-
-const [first] = report;
-
-console.log(first);
-console.log(report);
+console.log(sentInvoice(monthPayments, electricityUserData, waterUserData));
