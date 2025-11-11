@@ -1,55 +1,24 @@
-const electricityUserData = {
-	readings: 95,
-	units: "kWt",
-	mode: "double"
-};
-
-const waterUserData = {
-	readings: 3,
-	units: "m3"
-};
-
-const elRate: number = 0.45;
-const wRate: number = 2;
-
-const monthPayments: number[] = [0, 0];
-
-const calculatePayments = (elData: {
-								readings: number,
-								mode: string
-							},
-							wData: {
-								readings: number,
-							},
-							elRate: number,
-							wRate: number): void => {
-	if (elData.mode === "double" && elData.readings < 50){
-		monthPayments[0] = elData.readings * elRate * 0.7;
-	} else {
-		monthPayments[0] = elData.readings * elRate;
+const userData = {
+	isBirthdayData: true,
+	ageData: 40,
+	userNameData: 'John',
+	message: {
+		error: 'ERROR'
 	}
-	monthPayments[1] = wData.readings*wRate;
-};
+}
 
-calculatePayments(electricityUserData, waterUserData, elRate, wRate);
+const userDataTuple: [boolean, number, string] = [true, 40, 'John'];
+// const userDataTuple2: [boolean, number, string] = [true, 40, 'John', 'Alex','anna']; ошибка
+const userDataTuple2: [boolean, number, ...string[]] = [true, 40, 'John', 'Alex','anna'];
+// const userDataTuple2: [...boolean[], number, ...string[]] = [true, 40, 'John', 'Alex','anna']; ошибка
+const userDataTuple3: [...boolean[], number, string] = [true, false, 40, 'John'];
 
-const sentInvoice = ([el, water]: number[], 
-					electricityUserData: {
-						readings: number,
-						units: string
-					}, 
-					waterUserData:{
-						readings: number,
-						units: string
-					}): string => {
-	const text: string = `	Hello!
-	This month you used ${electricityUserData.readings} ${electricityUserData.units} of electricity
-	It will cost ${el} $
-	
-	This month you used ${waterUserData.readings} ${waterUserData.units} of water
-	It will cost ${water} $`;
+// userDataTuple[0]=4; ошибка типа данных
 
-	return text;
-};
+// userDataTuple[3]; ошибка
+// userDataTuple.push(50);
+// userDataTuple[3]; ошибка
 
-console.log(sentInvoice(monthPayments, electricityUserData, waterUserData));
+const res: string[] = userDataTuple.map((t)=>`${t} - done`);
+
+const [brth, age, userName] = userDataTuple;
