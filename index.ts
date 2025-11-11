@@ -45,3 +45,23 @@ const  logBrthMsg = ({
 }
 
 console.log(logBrthMsg(userData));
+
+const departments: string[] = ["dev", "design", "markeding"];
+
+const department = departments[0];
+
+// departments.push(5)
+
+const report = departments
+	.filter((d: string) => d!== "dev")
+	.map((d: string) => `${d} - done`);
+
+const nums: number[][] = [
+	[1,2,3],
+	[2,3,4]
+];
+
+const [first] = report;
+
+console.log(first);
+console.log(report);
