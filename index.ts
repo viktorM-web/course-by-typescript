@@ -1,17 +1,16 @@
-const currRate: string = "1.05";
+const isBirthdayData:boolean = true;
+const ageData: number = 40;
+const userNameData: string = 'John';
 
-const fetchCurr = (response: string): number => {
-	const data: number = JSON.parse(response);
-	return data;
+const createError = (msg: string): never => {
+	throw new Error(msg);
 };
 
-function transferEurToUsd(available: boolean, amount: number, commission: number): void {
-	if (available){
-		let res: number = fetchCurr(currRate)*amount*commission;
-		console.log(res);
-	}else {
-		console.log("Сейчас обмен не доступен");
+const  logBrthMsg = (isBirthday: boolean, userName: string, age: number): string =>{
+	if(isBirthday){
+		return `Congrats ${userName}, age ${age + 1}`;
 	}
+	return createError("Error");
 }
 
-transferEurToUsd(true, 500, 1.05);
+console.log(logBrthMsg(isBirthdayData, userNameData, ageData));
