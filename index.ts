@@ -5,10 +5,15 @@ msg='Hello';
 const port3000: number = 3000;
 const port3001: number = 3001;
 
-function startServer(
+const serverConfig: {protocol: 'http' | 'https', port: 3000 | 3001;} = {
+	protocol: 'https',
+	port: 3001
+}
+
+const startServer: (protocol: 'http' | 'https', port: 3000 | 3001) => string = (
 	protocol: 'http' | 'https',
 	port: 3000 | 3001
-) : 'Server started' | 'Server not started' {
+) : 'Server started' | 'Server not started' => {
 	if(port === port3000 || port === port3001){
 		console.log(`Server started on ${protocol}://server:${port}`);
 		return 'Server started';
@@ -18,7 +23,7 @@ function startServer(
 	}
 };
 
-startServer('https', 3001);
+startServer(serverConfig.protocol, serverConfig.port);
 
 type AnimationTimingFunction = 'ease' | 'ease-out' | 'ease-in';
 type AnimationID = string | number;
