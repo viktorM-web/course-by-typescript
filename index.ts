@@ -1,57 +1,37 @@
-let message: string | number | boolean = 5;
-let messages: string[] | number[] = ['a', 'b'];
+let msg: 'Hello' = 'Hello';
 
-// function printMsg(msg: string | number): void {
-// 	if (typeof msg === 'string') {
-// 		console.log(msg);
-// 	} else {
-// 		console.log(msg.toExponential);
-// 	}
-// };
+msg='Hello';
 
-// function printMsg(msg: string | number | boolean): void {
-// 	if (typeof msg === 'string' || typeof msg === 'number') {
-// 		console.log(msg.toString);
-// 	} else {
-// 		console.log(msg.valueOf);
-// 	}
-// };
+const port3000: number = 3000;
+const port3001: number = 3001;
 
-function printMsg(msg: string[] | number | boolean): void {
-	if (Array.isArray(msg)) {
-		msg.forEach(m=>console.log(m))
-	} else if (typeof msg === 'number') {
-		console.log(msg.toFixed());
+function startServer(
+	protocol: 'http' | 'https',
+	port: 3000 | 3001
+) : 'Server started' | 'Server not started' {
+	if(port === port3000 || port === port3001){
+		console.log(`Server started on ${protocol}://server:${port}`);
+		return 'Server started';
 	} else {
-		console.log(msg);
+		console.error("Invalid port");
+		return 'Server not started';
 	}
 };
 
-printMsg(4);
-printMsg(["random message", "random message 2"]);
+startServer('https', 3001);
 
-const printReadings = (a: number | string, b: number | boolean) => {
-	if(a === b){
-		console.log(a, b);
-	}
+function createAnimation(
+	id: string | number, 
+	animationName: string, 
+	timingFunc: 'ease' | 'ease-out' | 'ease-in' = 'ease',
+	duration: number,
+	iterCount: 'infinite' | number
+): void {
+	// const elem = document.querySelector(`#${id}`) as HTMLElement;
+	// if (elem){
+		console.log(`${animationName} ${timingFunc} ${duration} ${iterCount}`);
+		// elem.style.animation =`${animationName} ${timingFunc} ${duration} ${iterCount}`;
+	// }
 };
 
-const printReadings2 = (a: number[] | string): void => {
-	console.log(a.slice(0, 3));
-};
-
-const checkReading = (reading: {system: number} | {user: number}): void => {
-	if('system' in reading){
-		console.log(reading.system);
-	} else {
-		console.log(reading.user);
-	}
-};
-
-function logValue (x: string | Date) {
-	if (x instanceof Date) {
-		console.log(x.getDate());
-	} else {
-		console.log(x.trim());
-	}
-}
+createAnimation('id', 'fade', 'ease-in', 5, 'infinite');
