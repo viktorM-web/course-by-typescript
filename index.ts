@@ -20,10 +20,13 @@ function startServer(
 
 startServer('https', 3001);
 
+type AnimationTimingFunction = 'ease' | 'ease-out' | 'ease-in';
+type AnimationID = string | number;
+
 function createAnimation(
-	id: string | number, 
+	id: AnimationID, 
 	animationName: string, 
-	timingFunc: 'ease' | 'ease-out' | 'ease-in' = 'ease',
+	timingFunc: AnimationTimingFunction = 'ease',
 	duration: number,
 	iterCount: 'infinite' | number
 ): void {
