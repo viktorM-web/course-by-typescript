@@ -1,36 +1,49 @@
-let msg: 'Hello' = 'Hello';
-
-msg='Hello';
-
 const port3000: number = 3000;
 const port3001: number = 3001;
 
-type Config = {protocol: 'http' | 'https'; port: 3000 | 3001};
-type Role = {
-	role: string;
-};
+// type Config = {protocol: 'http' | 'https'; port: 3000 | 3001};
 
-type ConfigWithRole = Config & Role;
+interface Config {
+	protocol: 'http' | 'https';
+	port: 3000 | 3001;
+	log: (msg:string) => void;
+}
+// type Role = {
+// 	role: string;
+// };
+
+interface Role{
+	role: string;
+}
+
+// type ConfigWithRole = Config & Role;
+
+interface ConfigWithRole extends Config, Role {
+	// test:string;
+}
 
 const serverConfig: ConfigWithRole = {
 	protocol: 'https',
 	port: 3001,
-	role: 'admin'
+	role: 'admin',
+	log: (msg:string) : void => console.log(msg)
+	// test:'test'
 }
 
-const backupConfig: Config = {
-	protocol:'https',
-	port: 3000
-}
+// const backupConfig: Config = {
+// 	protocol:'https',
+// 	port: 3000
+// }
 
-type StartFunction = (protocol: 'http' | 'https', port: 3000 | 3001) => string;
+type StartFunction = (protocol: 'http' | 'https', port: 3000 | 3001, log: (msg:string)=>void) => string;
 
 const startServer: StartFunction = (
 	protocol: 'http' | 'https',
-	port: 3000 | 3001
+	port: 3000 | 3001,
+	log: (msg:string)=>void
 ) : 'Server started' | 'Server not started' => {
 	if(port === port3000 || port === port3001){
-		console.log(`Server started on ${protocol}://server:${port}`);
+		log(`Server started on ${protocol}://server:${port}`);
 		return 'Server started';
 	} else {
 		console.error("Invalid port");
@@ -38,7 +51,7 @@ const startServer: StartFunction = (
 	}
 };
 
-startServer(serverConfig.protocol, serverConfig.port);
+startServer(serverConfig.protocol, serverConfig.port, serverConfig.log);
 
 type AnimationTimingFunction = 'ease' | 'ease-out' | 'ease-in';
 type AnimationID = string | number;
@@ -58,3 +71,14 @@ function createAnimation(
 };
 
 createAnimation('id', 'fade', 'ease-in', 5, 'infinite');
+
+interface Style {
+	[key:string]: string
+}
+
+const style: Style = {
+	position: 'absolute',
+	top: '20px',
+	left: '50px'
+	// right: 3 not correct type
+}
