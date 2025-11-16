@@ -1,84 +1,51 @@
-const port3000: number = 3000;
-const port3001: number = 3001;
+type ValidAmount = "empty" | number;
 
-// type Config = {protocol: 'http' | 'https'; port: 3000 | 3001};
+interface IClothesWarehous {
+	jackets: ValidAmount;
+	hats: ValidAmount;
+	socks: ValidAmount;
+	pants: ValidAmount;
+};
 
-interface Config {
-	protocol: 'http' | 'https';
-	port: 3000 | 3001;
-	log: (msg:string) => void;
-}
-// type Role = {
-// 	role: string;
-// };
+interface IStationaryWarehous {
+	scissors: ValidAmount;
+	paper: 'empty' | boolean;
+};
 
-interface Role{
-	role: string;
-}
+interface IAppliancesWarehous {
+	dishwashers: ValidAmount;
+	cookers: ValidAmount;
+	mixers: ValidAmount;
+};
 
-// type ConfigWithRole = Config & Role;
+interface ITotalWarehous extends IClothesWarehous, IStationaryWarehous, IAppliancesWarehous {
+	deficit: boolean;
+	date: Date;
+};
 
-interface ConfigWithRole extends Config, Role {
-	// test:string;
-}
+const totalData : ITotalWarehous = {
+	jackets:5,
+	hats:'empty',
+	socks:'empty',
+	pants:15,
+	scissors:15,
+	paper:true,
+	dishwashers:3,
+	cookers:'empty',
+	mixers:14,
+	deficit: true,
+	date: new Date(2025,11,11)
+};
 
-const serverConfig: ConfigWithRole = {
-	protocol: 'https',
-	port: 3001,
-	role: 'admin',
-	log: (msg:string) : void => console.log(msg)
-	// test:'test'
-}
-
-// const backupConfig: Config = {
-// 	protocol:'https',
-// 	port: 3000
-// }
-
-type StartFunction = (protocol: 'http' | 'https', port: 3000 | 3001, log: (msg:string)=>void) => string;
-
-const startServer: StartFunction = (
-	protocol: 'http' | 'https',
-	port: 3000 | 3001,
-	log: (msg:string)=>void
-) : 'Server started' | 'Server not started' => {
-	if(port === port3000 || port === port3001){
-		log(`Server started on ${protocol}://server:${port}`);
-		return 'Server started';
-	} else {
-		console.error("Invalid port");
-		return 'Server not started';
+function printReport(data: ITotalWarehous): string{
+	const resultRow = Object.entries(data)
+    				.filter(([key, value]) => value === 'empty')
+    				.reduce((rest, [key, value],) => `${rest} ${key},`, '');
+	if(resultRow.trim().length){
+		return `We need this item: ${resultRow.slice(0,-1)}`;
+	}else{
+		return 'Everything fine';
 	}
 };
 
-startServer(serverConfig.protocol, serverConfig.port, serverConfig.log);
-
-type AnimationTimingFunction = 'ease' | 'ease-out' | 'ease-in';
-type AnimationID = string | number;
-
-function createAnimation(
-	id: AnimationID, 
-	animationName: string, 
-	timingFunc: AnimationTimingFunction = 'ease',
-	duration: number,
-	iterCount: 'infinite' | number
-): void {
-	// const elem = document.querySelector(`#${id}`) as HTMLElement;
-	// if (elem){
-		console.log(`${animationName} ${timingFunc} ${duration} ${iterCount}`);
-		// elem.style.animation =`${animationName} ${timingFunc} ${duration} ${iterCount}`;
-	// }
-};
-
-createAnimation('id', 'fade', 'ease-in', 5, 'infinite');
-
-interface Style {
-	[key:string]: string
-}
-
-const style: Style = {
-	position: 'absolute',
-	top: '20px',
-	left: '50px'
-	// right: 3 not correct type
-}
+console.log(printReport(totalData));
