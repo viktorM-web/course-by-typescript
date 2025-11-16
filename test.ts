@@ -1,24 +1,22 @@
-const serverConfig = {
-	protocol: 'http',
-	port: 3000,
-	role: 'admin'
+interface User {
+	login:string;
+	password:string;
+	age:number;
+	addr?:string;
+	perents?:{
+		mother?: string;
+		father?: string;
+	}
 };
 
-const backupConfig = {
-	protocol:'https',
-	port: 3000
+const user: User = {
+	login: "first!",
+	password: "qwerty",
+	age:30
 };
 
-interface BasicConfig {
-	protocol: string;
-	port: number;
+const dbName = '12345';
+
+function sendUserData(obj: User, db?:string): void {
+	console.log(obj.perents?.father?.toLocaleLowerCase(), db?.toLocaleLowerCase());
 }
-
-const startNewServer = (config: BasicConfig) : 'Server started' => {
-		console.log(`Server started on ${config.protocol}://server:${config.port}`);
-		return 'Server started';
-
-};
-
-startNewServer(serverConfig);
-startNewServer(backupConfig);
